@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>تعديل PDF كامل</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      direction: rtl;
+      font-family: Arial, sans-serif;
+    }
+    #viewer {
+      height: 100vh;
+      width: 100vw;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewer"></div>
+
+  <script src="https://pdfjs.express/webviewer/lib/webviewer.min.js"></script>
+  <script>
+    WebViewer({
+      path: 'https://pdfjs.express/webviewer/lib',
+      licenseKey: '', // استخدام مجاني بدون إدخال مفتاح
+      fullAPI: true,
+    }, document.getElementById('viewer')).then(instance => {
+      const { UI } = instance;
+
+      // إضافة زر تحميل ملف
+      UI.setHeaderItems(header => {
+        header.push({
+          type: 'actionButton',
+          img: 'https://img.icons8.com/ios-glyphs/30/upload.png',
+          onClick: () => {
+            UI.openElements(['filePicker']);
+          }
+        });
+      });
+
+      // إظهار كل الأدوات (كتابة، رسم، صور، توقيع، حذف، طباعة...)
+      UI.enableElements([
+        'toolbarGroup-Edit',
+        'toolbarGroup-Annotate',
+        'toolbarGroup-Insert',
+        'toolbarGroup-Shapes',
+        'toolbarGroup-Forms',
+        'toolbarGroup-Signature',
+        'toolbarGroup-Text',
+        'toolbarGroup-View',
+        'printButton',
+        'downloadButton',
+        'saveAsButton',
+        'searchButton',
+        'panToolButton',
+        'selectToolButton',
+        'marqueeZoomToolButton',
+        'eraserToolButton',
+        'outlinesPanelButton',
+        'thumbnailPanelButton',
+        'ribbons',
+      ]);
+    });
+  </script>
+</body>
+</html>
